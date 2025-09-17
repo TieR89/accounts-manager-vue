@@ -14,7 +14,7 @@ const accountInput = reactive({
 
 const showPassword = ref<Record<string, boolean>>({})
 
-let debounceTimer: NodeJS.Timeout | null = null
+let debounceTimer: number | null = null
 
 watch(
   () => accountsStore.accounts,
@@ -31,7 +31,7 @@ watch(
 )
 
 const debouncedUpdate = (id: string, field: keyof typeof accountInput, value: string) => {
-  if (debounceTimer) clearTimeout(debounceTimer)
+  if (debounceTimer !== null) clearTimeout(debounceTimer)
   debounceTimer = setTimeout(() => {
     accountsStore.updateAccount(id, field, value)
   }, 300)
@@ -41,7 +41,6 @@ const togglePassword = (id: string) => {
   showPassword.value[id] = !showPassword.value[id]
 }
 </script>
-
 <template>
   <div>
     <!-- Глобальный баннер ошибок (если есть в store) -->
@@ -140,7 +139,7 @@ const togglePassword = (id: string) => {
       </div>
 
       <!-- Кнопка удаления -->
-      <div class="flex justify-end p-4">
+      <div class="flex justify-end">
         <button
           type="button"
           @click="accountsStore.removeAccount(account.id)"
