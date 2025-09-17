@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { PlusIcon } from '@heroicons/vue/24/outline'
+import AccountsForm from '@/components/AccountsForm.vue'
 import { useAccountsStore } from '@/stores/accounts'
 
 const accountsStore = useAccountsStore()
@@ -20,10 +21,8 @@ const accountsStore = useAccountsStore()
           Добавить
         </button>
       </div>
-      <!-- Заглушка для пустого списка -->
-      <div v-if="accountsStore.accounts.length === 0" class="text-center py-12">
-        <p class="text-gray-500 text-lg">Нет учетных записей. Добавьте первую!</p>
-      </div>
+      <!-- Форма -->
+      <AccountsForm />
     </div>
   </div>
 </template>
