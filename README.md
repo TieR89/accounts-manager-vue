@@ -1,39 +1,40 @@
-# .
+# Accounts Manager Vue
 
-This template should help get you started developing with Vue 3 in Vite.
+Приложение на Vue 3 для управления учетными записями: добавление/удаление, валидация, парсинг меток в чипсы, persist в localStorage.
 
-## Recommended IDE Setup
+## Функции
+- **Поля**: Метка (строка с ';', preview чипсы), Тип (LDAP/Локальная — пароль hide/show), Логин/Пароль (toggle глаз).
+- **Валидация**: Обязательные поля (blur/change), красная обводка + ошибки под полем, баннер.
+- **Хранение**: Pinia с persistedstate (localStorage, survive reload).
+- **UI**: Tailwind 4.1, Heroicons.
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## Установка & Запуск
+1. `git clone https://github.com/TieR89/accounts-manager-vue.git`
+2. `cd accounts-manager-vue`
+3. `npm install`
+4. `npm run dev` (localhost:5173)
+5. `npm run lint && npm run format` — для чистоты кода.
+6. `npm run type-check` — TS check.
 
-## Type Support for `.vue` Imports in TS
+## Деплой на GitHub Pages
+- `npm run deploy` (build + push dist/ в gh-pages branch).
+- Сайт: https://tier89.github.io/accounts-manager-vue.
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+## Стек
+- **Frontend**: Vue 3.5+ (Composition API), TypeScript 5.8+.
+- **State**: Pinia 3+ с persistedstate 4+.
+- **UI**: Tailwind CSS 4.1+ (@tailwindcss/vite), Heroicons 2+.
+- **Build**: Vite 7+, vue-tsc.
+- **Tools**: ESLint 9+, Prettier 3+.
 
-## Customize configuration
+## Структура
+- `src/stores/accounts.ts`: State, actions, валидация, seed.
+- `src/components/AccountsForm.vue`: Форма с v-model, debounce, чипсы.
+- `src/App.vue`: Layout с + кнопкой.
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+## Тестирование
+- Запусти dev — seed добавит тестовую запись (логин: user@example.com, метка: test;demo → чипсы).
+- Добавь новую (+), проверь парсинг/ошибки/удаление.
+- Reload — данные сохранены.
 
-## Project Setup
-
-```sh
-npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
-npm run dev
-```
-
-### Type-Check, Compile and Minify for Production
-
-```sh
-npm run build
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
-```
+Лицензия: MIT. Автор: [TieR89].

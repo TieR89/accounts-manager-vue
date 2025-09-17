@@ -68,7 +68,7 @@ const togglePassword = (id: string) => {
           type="text"
           maxlength="50"
           @blur="debouncedUpdate(account.id, 'labels', accountInput.labels[account.id])"
-          class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+          class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-900"
           :class="{ 'border-red-500 focus:border-red-500': account.errors?.labels }"
           placeholder="tag1; tag2; tag3"
         />
@@ -91,7 +91,7 @@ const togglePassword = (id: string) => {
         <select
           v-model="accountInput.type[account.id]"
           @change="debouncedUpdate(account.id, 'type', accountInput.type[account.id])"
-          class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+          class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-900"
         >
           <option value="Локальная">Локальная</option>
           <option value="LDAP">LDAP</option>
@@ -106,7 +106,7 @@ const togglePassword = (id: string) => {
           type="text"
           maxlength="100"
           @blur="debouncedUpdate(account.id, 'login', accountInput.login[account.id])"
-          class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+          class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-900"
           :class="{ 'border-red-500 focus:border-red-500': account.errors?.login }"
           placeholder="Введите логин"
         />
@@ -122,7 +122,7 @@ const togglePassword = (id: string) => {
             v-model="accountInput.password[account.id]"
             maxlength="100"
             @blur="debouncedUpdate(account.id, 'password', accountInput.password[account.id])"
-            class="w-full px-3 py-2 pr-10 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            class="w-full px-3 py-2 pr-10 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-900"
             :class="{ 'border-red-500 focus:border-red-500': account.errors?.password }"
             placeholder="Введите пароль"
           />
@@ -140,7 +140,7 @@ const togglePassword = (id: string) => {
       </div>
 
       <!-- Кнопка удаления -->
-      <div class="flex justify-end">
+      <div class="flex justify-end p-4">
         <button
           type="button"
           @click="accountsStore.removeAccount(account.id)"

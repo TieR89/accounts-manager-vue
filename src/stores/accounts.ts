@@ -114,6 +114,23 @@ export const useAccountsStore = defineStore(
       }
     }
 
+    const initSeed = () => {
+      if (accounts.value.length === 0) {
+        const seedAccount: Account = {
+          id: 'seed-1',
+          labels: [{ text: 'test' }, { text: 'demo' }],
+          type: 'Локальная',
+          login: 'user@example.com',
+          password: 'password123',
+          errors: undefined,
+        }
+        accounts.value.push(seedAccount)
+        console.log('Seeded test account')
+      }
+    }
+
+    initSeed()
+
     return {
       accounts,
       hasErrors,
